@@ -4,6 +4,17 @@ from app.database import get_connection, init_db
 from app.ingestion import ingest_jobs
 from app.resilience import circuit_breaker
 import logging
+
+logging.basicConfig(
+    level=logging.INFO,
+    format="%(asctime)s %(levelname)s %(name)s: %(message)s"
+)
+
+app = FastAPI(
+    title="Job Ingestion API",
+    description="Job ingestion pipeline using a public RSS source",
+    version="1.0.0"
+)
 @app.get("/", response_class=HTMLResponse)
 def home():
     return """
@@ -132,16 +143,6 @@ def home():
     </body>
     </html>
     """
-logging.basicConfig(
-    level=logging.INFO,
-    format="%(asctime)s %(levelname)s %(name)s: %(message)s"
-)
-app = FastAPI(
-    title="Job Ingestion API",
-    description="Job ingestion pipeline using a public RSS source",
-    version="1.0.0"
-)
-
 init_db()
 
 @app.post("/api/ingest")

@@ -4,9 +4,9 @@ A resilient Python-based job ingestion service that consumes a public job-board 
 
 ## Live Demo
 
-- Health: `https://YOUR-APP.onrender.com/health`
-- Jobs: `https://YOUR-APP.onrender.com/api/jobs`
-- API Docs: `https://YOUR-APP.onrender.com/docs`
+- Health: `https://joblist-pipeline.onrender.com/health`
+- Jobs: `https://joblist-pipeline.onrender.com/api/jobs`
+- API Docs: `https://joblist-pipeline.onrender.com/docs`
 
 ## Architecture
 
